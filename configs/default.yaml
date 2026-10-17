@@ -1,0 +1,14 @@
+
+project_name: "23f3001124-t32026"
+run_name: "custom_unet_baseline"
+data:
+  train_csv: "./data/train.csv"
+  image_dir: "./data/train"
+training:
+  epochs: 15
+  batch_size: 8
+  learning_rate: 0.001
+  image_size: [256, 512]
+  num_workers: 4
+  mixed_precision: true
+  save_dir: "./checkpoints"

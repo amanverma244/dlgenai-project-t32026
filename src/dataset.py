@@ -51,6 +51,7 @@ class SurfaceAnomalyDataset(Dataset):
             augmented = self.transforms(image=image, mask=mask_stack)
             image = augmented['image']
             mask_stack = augmented['mask']
+            mask_stack = mask_stack.permute(2, 0, 1).float()
         else:
             image = torch.from_numpy(image.transpose(2, 0, 1)).float() / 255.0
             mask_stack = torch.from_numpy(mask_stack.transpose(2, 0, 1)).float()

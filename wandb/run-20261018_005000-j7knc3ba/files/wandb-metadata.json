@@ -1,0 +1,43 @@
+{
+  "os":  "Windows-11-10.0.26300-SP0",
+  "python":  "CPython 3.14.0",
+  "startedAt":  "2026-10-17T19:20:00.912444Z",
+  "program":  "D:\\dl_gen_ai_project\\src\\train.py",
+  "codePath":  "src\\train.py",
+  "codePathLocal":  "src\\train.py",
+  "git":  {
+    "remote":  "https://github.com/amanverma244/dlgenai-project-t32026",
+    "commit":  "758fc9c7aafc7890ab425cda0348b75b375090bb"
+  },
+  "root":  "D:\\dl_gen_ai_project",
+  "host":  "LAPTOP-AAFP5MVK",
+  "executable":  "C:\\Users\\amanv\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+  "cpu_count":  4,
+  "cpu_count_logical":  8,
+  "gpu":  "NVIDIA GeForce RTX 3050 A Laptop GPU",
+  "gpu_count":  1,
+  "disk":  {
+    "/":  {
+      "total":  "209714147328",
+      "used":  "59445374976"
+    }
+  },
+  "memory":  {
+    "total":  "25439199232"
+  },
+  "cpu":  {
+    "model":  "AMD Ryzen 5 7235HS"
+  },
+  "gpu_nvidia":  [
+    {
+      "name":  "NVIDIA GeForce RTX 3050 A Laptop GPU",
+      "memoryTotal":  "4292870144",
+      "cudaCores":  1792,
+      "architecture":  "Ada",
+      "uuid":  "GPU-cc56ba88-33b8-a44e-f5d1-452cbcad06d5",
+      "pciBusId":  "00000000:01:00.0"
+    }
+  ],
+  "cudaVersion":  "13.1",
+  "writerId":  "01a14b4e-8a9b-75ec-9623-0524667dafd3"
+}

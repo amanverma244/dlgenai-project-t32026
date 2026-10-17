@@ -1,0 +1,23 @@
+D:\dl_gen_ai_project\src\train.py:98: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler() if config['training']['mixed_precision'] and device.type == 'cuda' else None
+
+Epoch 1/1
+Training:  19%|████████▏                                   | 225/1211 [06:00<26:20,  1.60s/it, loss=0.516]
+Traceback (most recent call last):
+  File "D:\dl_gen_ai_project\src\train.py", line 129, in <module>
+    main()
+  File "D:\dl_gen_ai_project\src\train.py", line 105, in main
+    train_loss = train_one_epoch(model, train_loader, optimizer, criterion, scaler, device)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\dl_gen_ai_project\src\train.py", line 32, in train_one_epoch
+    scaler.step(optimizer)
+  File "C:\Users\amanv\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\amp\grad_scaler.py", line 457, in step
+    retval = self._maybe_opt_step(optimizer, optimizer_state, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amanv\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\amp\grad_scaler.py", line 351, in _maybe_opt_step
+    if not sum(v.item() for v in optimizer_state["found_inf_per_device"].values()):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amanv\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\amp\grad_scaler.py", line 351, in <genexpr>
+    if not sum(v.item() for v in optimizer_state["found_inf_per_device"].values()):
+               ^^^^^^^^
+KeyboardInterrupt

@@ -1,0 +1,99 @@
+import os
+import cv2
+import yaml
+import torch
+import numpy as np
+import pandas as pd
+from tqdm import tqdm
+import albumentations as A
+from albumentations.pytorch import ToTensorV2
+
+from models.custom_unet import CustomUNet
+
+def rle_encode(mask):
+    """Converts a binary mask array back into Kaggle's RLE string format."""
+    pixels = mask.flatten(order='F')
+    pixels = np.concatenate([[0], pixels, [0]])
+    runs = np.where(pixels[1:] != pixels[:-1])[0] + 1
+    runs[1::2] -= runs[::2]
+    return ' '.join(str(x) for x in runs)
+
+def get_test_transforms(image_size):
+    return A.Compose([
+        A.Resize(image_size[0], image_size[1]),
+        A.Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225)),
+        ToTensorV2()
+    ])
+
+def main():
+    
+    with open("configs/default.yaml", "r") as f:
+        config = yaml.safe_load(f)
+        
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    
+    
+    model = CustomUNet().to(device)
+    model_path = os.path.join(config['training']['save_dir'], f"best_model_{config['run_name']}.pth")
+    model.load_state_dict(torch.load(model_path, map_location=device, weights_only=True))
+    model.eval()
+
+   
+    test_img_dir = "./data/test_images" 
+    sub_df = pd.read_csv("./data/sample_submission.csv")
+    
+    transforms = get_test_transforms(config['training']['image_size'])
+    
+    predictions = []
+    
+    print("Running fast inference...")
+    unique_images = sub_df['image_id'].unique()
+    
+    with torch.no_grad():
+        for img_name in tqdm(unique_images):
+            img_path = os.path.join(test_img_dir, img_name)
+            
+            
+            if not os.path.exists(img_path):
+                image = np.zeros((256, 512, 3), dtype=np.uint8)
+            else:
+                image = cv2.imread(img_path)
+                image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+                
+            orig_h, orig_w = image.shape[:2]
+            
+            
+            tensor_img = transforms(image=image)['image'].unsqueeze(0).to(device)
+            
+            
+            with torch.amp.autocast('cuda'):
+                logits = model(tensor_img)
+                probs = torch.sigmoid(logits)
+            
+            
+            probs = probs.squeeze(0).cpu().numpy()
+            
+            for class_idx in range(4):
+                mask = probs[class_idx] > 0.5
+                
+                
+                mask = cv2.resize(mask.astype(np.uint8), (orig_w, orig_h), interpolation=cv2.INTER_NEAREST)
+                
+                
+                if mask.sum() < 250: 
+                    rle = ""
+                else:
+                    rle = rle_encode(mask)
+                    
+                predictions.append({
+                    'ImageId_ClassId': f"{img_name}_{class_idx+1}",
+                    'EncodedPixels': rle
+                })
+
+    
+    final_sub = pd.DataFrame(predictions)
+    final_sub.to_csv("submission.csv", index=False)
+    print("Saved submission.csv!")
+
+if __name__ == "__main__":
+    main()

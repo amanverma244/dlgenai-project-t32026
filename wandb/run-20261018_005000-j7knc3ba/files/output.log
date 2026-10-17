@@ -1,0 +1,19 @@
+
+Epoch 1/1
+Training:   1%|▍                                                 | 11/1423 [03:52<8:17:35, 21.14s/it, loss=0.766]
+Traceback (most recent call last):
+  File "D:\dl_gen_ai_project\src\train.py", line 123, in <module>
+    main()
+    ~~~~^^
+  File "D:\dl_gen_ai_project\src\train.py", line 99, in main
+    train_loss = train_one_epoch(model, train_loader, optimizer, criterion, scaler, device)
+  File "D:\dl_gen_ai_project\src\train.py", line 27, in train_one_epoch
+    logits = model(images)
+  File "C:\Users\amanv\AppData\Local\Programs\Python\Python314\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\amanv\AppData\Local\Programs\Python\Python314\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\dl_gen_ai_project\src\models\custom_unet.py", line 57, in forward
+    x = torch.cat([x, x1], dim=1)
+KeyboardInterrupt

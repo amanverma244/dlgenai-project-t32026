@@ -1,0 +1,81 @@
+_wandb:
+    value:
+        cli_version: 0.31.0
+        e:
+            01a14b45-cc3e-7d26-bb38-76c1a5af5d5d:
+                codePath: src\train.py
+                codePathLocal: src\train.py
+                cpu:
+                    model: AMD Ryzen 5 7235HS
+                cpu_count: 4
+                cpu_count_logical: 8
+                cudaVersion: "13.1"
+                disk:
+                    /:
+                        total: "209714147328"
+                        used: "59445301248"
+                executable: C:\Users\amanv\AppData\Local\Programs\Python\Python314\python.exe
+                git:
+                    commit: 758fc9c7aafc7890ab425cda0348b75b375090bb
+                    remote: https://github.com/amanverma244/dlgenai-project-t32026
+                gpu: NVIDIA GeForce RTX 3050 A Laptop GPU
+                gpu_count: 1
+                gpu_nvidia:
+                    - architecture: Ada
+                      cudaCores: 1792
+                      memoryTotal: "4292870144"
+                      name: NVIDIA GeForce RTX 3050 A Laptop GPU
+                      pciBusId: "00000000:01:00.0"
+                      uuid: GPU-cc56ba88-33b8-a44e-f5d1-452cbcad06d5
+                host: LAPTOP-AAFP5MVK
+                memory:
+                    total: "25439199232"
+                os: Windows-11-10.0.26300-SP0
+                program: D:\dl_gen_ai_project\src\train.py
+                python: CPython 3.14.0
+                root: D:\dl_gen_ai_project
+                startedAt: "2026-10-17T19:10:27.893103Z"
+                writerId: 01a14b45-cc3e-7d26-bb38-76c1a5af5d5d
+        m: []
+        python_version: 3.14.0
+        t:
+            "1":
+                - 1
+                - 5
+                - 49
+                - 53
+                - 80
+            "2":
+                - 1
+                - 5
+                - 49
+                - 53
+                - 80
+            "3":
+                - 13
+                - 16
+            "4": 3.14.0
+            "5": 0.31.0
+            "8":
+                - 3
+            "12": 0.31.0
+            "13": windows-amd64
+data:
+    value:
+        image_dir: ./data/train
+        train_csv: ./data/train.csv
+project_name:
+    value: 23f3001124-t32026
+run_name:
+    value: custom_unet_baseline
+training:
+    value:
+        batch_size: 8
+        epochs: 1
+        image_size:
+            - 256
+            - 512
+        learning_rate: 0.001
+        mixed_precision: true
+        num_workers: 2
+        save_dir: ./checkpoints

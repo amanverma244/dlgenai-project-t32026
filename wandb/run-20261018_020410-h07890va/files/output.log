@@ -1,0 +1,8 @@
+D:\dl_gen_ai_project\src\train.py:98: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler() if config['training']['mixed_precision'] and device.type == 'cuda' else None
+
+Epoch 1/1
+Training: 100%|███████████████████████████████████████████| 1211/1211 [17:06<00:00,  1.18it/s, loss=0.506]
+Validating: 100%|███████████████████████████████████████████████████████| 214/214 [18:04<00:00,  5.07s/it]
+Train Loss: 0.5207 | Val Loss: 0.5080 | Val Score: 0.4097
+Saved new best model with score: 0.4097
