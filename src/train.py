@@ -95,6 +95,13 @@ def main():
     model = CustomUNet().to(device)
     criterion = BCEDiceLoss()
     optimizer = torch.optim.AdamW(model.parameters(), lr=config['training']['learning_rate'])
+    scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
+        optimizer, 
+        mode='min',      
+        factor=0.5,      
+        patience=2,      
+        verbose=True
+    )
     scaler = torch.amp.GradScaler() if config['training']['mixed_precision'] and device.type == 'cuda' else None
 
     best_score = 0.0
@@ -104,6 +111,7 @@ def main():
         
         train_loss = train_one_epoch(model, train_loader, optimizer, criterion, scaler, device)
         val_loss, val_score, val_dice = validate(model, val_loader, criterion, device)
+        scheduler.step(val_loss)
         
         
         wandb.log({
