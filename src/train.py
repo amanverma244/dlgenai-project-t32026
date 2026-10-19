@@ -100,7 +100,7 @@ def main():
         mode='min',      
         factor=0.5,      
         patience=2,      
-        verbose=True
+        
     )
     scaler = torch.amp.GradScaler() if config['training']['mixed_precision'] and device.type == 'cuda' else None
 
