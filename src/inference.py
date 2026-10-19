@@ -71,7 +71,10 @@ def main():
                 probs = torch.sigmoid(logits)
             
             
+            
             probs = probs.squeeze(0).cpu().numpy()
+            
+            defect_mapping = {0: "defect_a", 1: "defect_b", 2: "defect_c", 3: "defect_d"}
             
             for class_idx in range(4):
                 mask = probs[class_idx] > 0.5
@@ -86,8 +89,9 @@ def main():
                     rle = rle_encode(mask)
                     
                 predictions.append({
-                    'ImageId_ClassId': f"{img_name}_{class_idx+1}",
-                    'EncodedPixels': rle
+                  'image_id': img_name.replace('.jpg', ''),
+                  'defect_type': defect_mapping[class_idx],
+                  'mask_rle': rle
                 })
 
     
