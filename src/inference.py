@@ -77,13 +77,13 @@ def main():
             defect_mapping = {0: "defect_a", 1: "defect_b", 2: "defect_c", 3: "defect_d"}
             
             for class_idx in range(4):
-                mask = probs[class_idx] > 0.5
+                mask = probs[class_idx] > 0.25
                 
                 
                 mask = cv2.resize(mask.astype(np.uint8), (orig_w, orig_h), interpolation=cv2.INTER_NEAREST)
                 
                 
-                if mask.sum() < 250: 
+                if mask.sum() < 50: 
                     rle = ""
                 else:
                     rle = rle_encode(mask)

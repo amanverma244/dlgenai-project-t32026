@@ -3,7 +3,7 @@ import pandas as pd
 def fix_submission():
     try:
         
-        df_preds = pd.read_csv("submission6.csv")
+        df_preds = pd.read_csv("submission8.csv")
         
         
         df_template = pd.read_csv("data/sample_submission.csv")
@@ -18,8 +18,8 @@ def fix_submission():
         merged['mask_rle'] = merged['mask_rle'].fillna(" ")
         
         
-        merged[['ID', 'image_id', 'defect_type', 'mask_rle']].to_csv("KAGGLE_UPLOAD_ME6.csv", index=False)
-        print("Success! Generated safely merged KAGGLE_UPLOAD_ME6.csv")
+        merged[['ID', 'image_id', 'defect_type', 'mask_rle']].to_csv("KAGGLE_UPLOAD_ME8.csv", index=False)
+        print("Success! Generated safely merged KAGGLE_UPLOAD_ME8.csv")
         
     except Exception as e:
         print(f"Error: {e}")
