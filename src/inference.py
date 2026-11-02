@@ -38,7 +38,7 @@ def main():
     model.eval()
 
     
-    test_img_dir = "./data/test_images" 
+    test_img_dir = "/kaggle/input/notebooks/amandeveloper001/dl-23f3001124-notebook-t32026/dlgenai-project-t32026/data/test" 
     for root, dirs, files in os.walk("/kaggle/input"):
         if "test" in root.lower() and any(f.endswith(".jpg") for f in files):
             test_img_dir = root
