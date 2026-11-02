@@ -32,13 +32,11 @@ def main():
         
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     
-    
     model = CustomUNet().to(device)
     model_path = os.path.join(config['training']['save_dir'], f"best_model_{config['run_name']}.pth")
     model.load_state_dict(torch.load(model_path, map_location=device, weights_only=True))
     model.eval()
 
-   
     test_img_dir = "./data/test_images" 
     sub_df = pd.read_csv("./data/sample_submission.csv")
     
@@ -51,38 +49,43 @@ def main():
     
     with torch.no_grad():
         for img_name in tqdm(unique_images):
-            img_path = os.path.join(test_img_dir, img_name)
             
+            # --- FILE EXTENSION FIX ---
+            if "." not in img_name:
+                img_path = os.path.join(test_img_dir, f"{img_name}.jpg")
+                if not os.path.exists(img_path):
+                    img_path = os.path.join(test_img_dir, f"{img_name}.png")
+            else:
+                img_path = os.path.join(test_img_dir, img_name)
             
+            # Load the image and loudly print if it fails
             if not os.path.exists(img_path):
+                print(f"\nCRITICAL ERROR: Could not find image at {img_path}")
                 image = np.zeros((256, 512, 3), dtype=np.uint8)
             else:
                 image = cv2.imread(img_path)
                 image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+            # --------------------------
                 
             orig_h, orig_w = image.shape[:2]
             
-            
             tensor_img = transforms(image=image)['image'].unsqueeze(0).to(device)
-            
             
             with torch.amp.autocast('cuda'):
                 logits = model(tensor_img)
                 probs = torch.sigmoid(logits)
-            
-            
             
             probs = probs.squeeze(0).cpu().numpy()
             
             defect_mapping = {0: "defect_a", 1: "defect_b", 2: "defect_c", 3: "defect_d"}
             
             for class_idx in range(4):
+                # Retained relaxed probability threshold
                 mask = probs[class_idx] > 0.25
-                
                 
                 mask = cv2.resize(mask.astype(np.uint8), (orig_w, orig_h), interpolation=cv2.INTER_NEAREST)
                 
-                
+                # Retained relaxed minimum pixel area threshold
                 if mask.sum() < 50: 
                     rle = ""
                 else:
@@ -94,7 +97,6 @@ def main():
                   'mask_rle': rle
                 })
 
-    
     final_sub = pd.DataFrame(predictions)
     final_sub.to_csv("submission.csv", index=False)
     print("Saved submission.csv!")
