@@ -135,7 +135,7 @@ def main():
         
         if val_score > best_score:
             best_score = val_score
-            save_path = os.path.join(config['training']['save_dir'], f"best_model_{config['run_name']}.pth")
+            save_path = os.path.join(config['training']['save_dir'], "best_model_resnet34.pth")
             torch.save(model.state_dict(), save_path)
             print(f"Saved new best model with score: {best_score:.4f}")
 

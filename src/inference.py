@@ -39,7 +39,7 @@ def main():
         in_channels=3,
         classes=4
     ).to(device)
-    model_path = os.path.join(config['training']['save_dir'], f"best_model_{config['run_name']}.pth")
+    model_path = os.path.join(config['training']['save_dir'], "best_model_resnet34.pth")
     model.load_state_dict(torch.load(model_path, map_location=device, weights_only=True))
     model.eval()
 
