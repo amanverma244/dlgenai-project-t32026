@@ -37,7 +37,14 @@ def main():
     model.load_state_dict(torch.load(model_path, map_location=device, weights_only=True))
     model.eval()
 
-    test_img_dir = "/kaggle/input/industrial-surface-defect-detection/public/test" 
+    
+    test_img_dir = "./data/test_images" 
+    for root, dirs, files in os.walk("/kaggle/input"):
+        if "test" in root.lower() and any(f.endswith(".jpg") for f in files):
+            test_img_dir = root
+            print(f"\nSUCCESS: Auto-detected Kaggle test folder at: {test_img_dir}")
+            break
+
     sub_df = pd.read_csv("./data/sample_submission.csv")
     
     transforms = get_test_transforms(config['training']['image_size'])
