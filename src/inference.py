@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 from tqdm import tqdm
 import albumentations as A
+import segmentation_models_pytorch as smp
 from albumentations.pytorch import ToTensorV2
 
 from models.custom_unet import CustomUNet
@@ -32,7 +33,12 @@ def main():
         
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     
-    model = CustomUNet().to(device)
+    model = smp.Unet(
+        encoder_name="resnet34",
+        encoder_weights=None, 
+        in_channels=3,
+        classes=4
+    ).to(device)
     model_path = os.path.join(config['training']['save_dir'], f"best_model_{config['run_name']}.pth")
     model.load_state_dict(torch.load(model_path, map_location=device, weights_only=True))
     model.eval()

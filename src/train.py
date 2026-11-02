@@ -11,6 +11,7 @@ from dataset import SurfaceAnomalyDataset, get_transforms
 from models.custom_unet import CustomUNet
 from losses import BCEDiceLoss
 from metrics import calculate_metrics
+import segmentation_models_pytorch as smp
 
 def train_one_epoch(model, loader, optimizer, criterion, scaler, device):
     model.train()
@@ -92,7 +93,14 @@ def main():
                             shuffle=False, num_workers=config['training']['num_workers'],pin_memory=True)
 
     
-    model = CustomUNet().to(device)
+    model = smp.Unet(
+        encoder_name="resnet34",
+        encoder_weights="imagenet",
+        in_channels=3,
+        classes=4
+    ).to(device)
+    for param in model.encoder.parameters():
+        param.requires_grad = False
     criterion = BCEDiceLoss()
     optimizer = torch.optim.AdamW(model.parameters(), lr=config['training']['learning_rate'])
     scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
