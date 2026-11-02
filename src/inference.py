@@ -37,7 +37,7 @@ def main():
     model.load_state_dict(torch.load(model_path, map_location=device, weights_only=True))
     model.eval()
 
-    test_img_dir = "/kaggle/input/competitions/industrial-surface-defect-detection/public/test" 
+    test_img_dir = "/kaggle/input/industrial-surface-defect-detection/public/test" 
     sub_df = pd.read_csv("./data/sample_submission.csv")
     
     transforms = get_test_transforms(config['training']['image_size'])
