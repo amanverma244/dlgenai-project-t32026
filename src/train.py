@@ -117,6 +117,11 @@ def main():
     for epoch in range(config['training']['epochs']):
         print(f"\nEpoch {epoch+1}/{config['training']['epochs']}")
         
+        if epoch == 3:
+            print("Unfreezing ResNet34 encoder for fine-tuning...")
+            for param in model.encoder.parameters():
+                param.requires_grad = True
+        
         train_loss = train_one_epoch(model, train_loader, optimizer, criterion, scaler, device)
         val_loss, val_score, val_dice = validate(model, val_loader, criterion, device)
         scheduler.step(val_loss)
