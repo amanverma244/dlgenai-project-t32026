@@ -25,6 +25,15 @@ def get_test_transforms(image_size):
         A.Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225)),
         ToTensorV2()
     ])
+    
+def remove_small_defects(mask, min_size=500):
+    
+    mask = mask.astype(np.uint8)
+    contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    for contour in contours:
+        if cv2.contourArea(contour) < min_size:
+            cv2.drawContours(mask, [contour], -1, 0, -1) # Erase it
+    return mask    
 
 def main():
     
@@ -94,14 +103,15 @@ def main():
             
             for class_idx in range(4):
                 # Retained relaxed probability threshold
-                mask = probs[class_idx] > 0.25
+                mask = probs[class_idx] > 0.50
                 
                 mask = cv2.resize(mask.astype(np.uint8), (orig_w, orig_h), interpolation=cv2.INTER_NEAREST)
                 
                 # Retained relaxed minimum pixel area threshold
-                if mask.sum() < 50: 
+                if mask.sum() < 700: 
                     rle = ""
                 else:
+                    mask = remove_small_defects(mask,min_size=500)
                     rle = rle_encode(mask)
                     
                 predictions.append({
