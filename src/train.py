@@ -12,6 +12,7 @@ from models.custom_unet import CustomUNet
 from losses import BCEDiceLoss
 from metrics import calculate_metrics
 import segmentation_models_pytorch as smp
+import segmentation_models_pytorch.losses as smp_losses
 
 def train_one_epoch(model, loader, optimizer, criterion, scaler, device):
     model.train()
@@ -101,7 +102,13 @@ def main():
     ).to(device)
     for param in model.encoder.parameters():
         param.requires_grad = False
-    criterion = BCEDiceLoss()
+        
+    dice_loss = smp_losses.DiceLoss(mode='multilabel')
+    focal_loss = smp_losses.FocalLoss(mode='multilabel')
+    
+    def combined_criterion(logits,targets):
+        return dice_loss(logits,targets) + focal_loss(logits,targets)    
+    criterion = combined_criterion
     optimizer = torch.optim.AdamW(model.parameters(), lr=config['training']['learning_rate'])
     scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
         optimizer, 
@@ -118,7 +125,7 @@ def main():
         print(f"\nEpoch {epoch+1}/{config['training']['epochs']}")
         
         if epoch == 3:
-            print("Unfreezing ResNet34 encoder for fine-tuning...")
+            print("Unfreezing se_resnext50_32x4d encoder for fine-tuning...")
             for param in model.encoder.parameters():
                 param.requires_grad = True
         

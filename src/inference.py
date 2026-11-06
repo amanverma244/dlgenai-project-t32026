@@ -32,7 +32,7 @@ def remove_small_defects(mask, min_size=500):
     contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     for contour in contours:
         if cv2.contourArea(contour) < min_size:
-            cv2.drawContours(mask, [contour], -1, 0, -1) # Erase it
+            cv2.drawContours(mask, [contour], -1, 0, -1) 
     return mask    
 
 def main():
@@ -48,11 +48,12 @@ def main():
         in_channels=3,
         classes=4
     ).to(device)
+    
+    
     model_path = os.path.join(config['training']['save_dir'], "best_model_resnet34.pth")
     model.load_state_dict(torch.load(model_path, map_location=device, weights_only=True))
     model.eval()
 
-    
     test_img_dir = "/kaggle/input/notebooks/amandeveloper001/dl-23f3001124-notebook-t32026/dlgenai-project-t32026/data/test" 
     for root, dirs, files in os.walk("/kaggle/input"):
         if "test" in root.lower() and any(f.endswith(".jpg") for f in files):
@@ -61,18 +62,19 @@ def main():
             break
 
     sub_df = pd.read_csv("./data/sample_submission.csv")
-    
     transforms = get_test_transforms(config['training']['image_size'])
-    
     predictions = []
     
-    print("Running fast inference...")
+    print("Running fast inference with TTA...")
     unique_images = sub_df['image_id'].unique()
     
+    
+    min_sizes = [500, 600, 1000, 800]    
+    class_thresholds = [0.55, 0.55, 0.50, 0.50]  
+
     with torch.no_grad():
         for img_name in tqdm(unique_images):
             
-            # --- FILE EXTENSION FIX ---
             if "." not in img_name:
                 img_path = os.path.join(test_img_dir, f"{img_name}.jpg")
                 if not os.path.exists(img_path):
@@ -80,38 +82,42 @@ def main():
             else:
                 img_path = os.path.join(test_img_dir, img_name)
             
-            # Load the image and loudly print if it fails
             if not os.path.exists(img_path):
                 print(f"\nCRITICAL ERROR: Could not find image at {img_path}")
                 image = np.zeros((256, 512, 3), dtype=np.uint8)
             else:
                 image = cv2.imread(img_path)
                 image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
-            # --------------------------
                 
             orig_h, orig_w = image.shape[:2]
-            
             tensor_img = transforms(image=image)['image'].unsqueeze(0).to(device)
             
             with torch.amp.autocast('cuda'):
-                logits = model(tensor_img)
-                probs = torch.sigmoid(logits)
+                
+                logits_normal = model(tensor_img)
+                probs_normal = torch.sigmoid(logits_normal)
+                
+                tensor_img_flipped = torch.flip(tensor_img, dims=[3]) 
+                logits_flipped = model(tensor_img_flipped)
+                probs_flipped = torch.sigmoid(logits_flipped)
+                probs_flipped_back = torch.flip(probs_flipped, dims=[3]) 
+                
+                probs = (probs_normal + probs_flipped_back) / 2.0
+                
             
             probs = probs.squeeze(0).cpu().numpy()
-            
             defect_mapping = {0: "defect_a", 1: "defect_b", 2: "defect_c", 3: "defect_d"}
             
             for class_idx in range(4):
-                # Retained relaxed probability threshold
-                mask = probs[class_idx] > 0.50
                 
+                mask = probs[class_idx] > class_thresholds[class_idx]
                 mask = cv2.resize(mask.astype(np.uint8), (orig_w, orig_h), interpolation=cv2.INTER_NEAREST)
                 
-                # Retained relaxed minimum pixel area threshold
-                if mask.sum() < 700: 
+                
+                if mask.sum() < min_sizes[class_idx]: 
                     rle = ""
                 else:
-                    mask = remove_small_defects(mask,min_size=500)
+                    mask = remove_small_defects(mask, min_size=400)
                     rle = rle_encode(mask)
                     
                 predictions.append({
