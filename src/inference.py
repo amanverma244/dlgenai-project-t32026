@@ -42,8 +42,8 @@ def main():
         
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     
-    model = smp.Unet(
-        encoder_name="resnet34",
+    model = smp.UnetPlusPlus(
+        encoder_name="se_resnext50_32x4d",
         encoder_weights=None, 
         in_channels=3,
         classes=4

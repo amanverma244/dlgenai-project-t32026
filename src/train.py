@@ -93,8 +93,8 @@ def main():
                             shuffle=False, num_workers=config['training']['num_workers'],pin_memory=True)
 
     
-    model = smp.Unet(
-        encoder_name="resnet34",
+    model = smp.UnetPlusPlus(
+        encoder_name="se_resnext50_32x4d",
         encoder_weights="imagenet",
         in_channels=3,
         classes=4
