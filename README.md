@@ -43,7 +43,6 @@ SurfaceGuard_Industrial_Defect_Project/
 │   └── README.md                            # Space deployment instructions
 ├── requirements.txt                         # Full project dependencies lock
 ├── REPORT.md                                # Comprehensive 5-6 page technical report draft
-├── VIVA_PREP_GUIDE.md                       # L1 & L2 viva walkthrough & live coding snippets
 └── README.md                                # Main project documentation
 ```
 
