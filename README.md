@@ -28,7 +28,7 @@ This repository implements **SurfaceGuard**, a production-grade multi-model segm
 ```
 SurfaceGuard_Industrial_Defect_Project/
 ├── notebooks/
-│   └── SurfaceGuard_Kaggle_Pipeline.ipynb   # Complete, turnkey end-to-end Kaggle notebook
+│   └── dl-23f3001124-notebook-t32026.ipynb   # Complete, turnkey end-to-end Kaggle notebook
 ├── src/
 │   ├── __init__.py                          # Package exports
 │   ├── dataset.py                           # PyTorch Dataset, RLE encode/decode, SHA-256 group split
@@ -77,7 +77,7 @@ pip install -r requirements.txt
 ### End-to-End Kaggle Execution (1-Click)
 1. Open Kaggle and navigate to the competition.
 2. Click **Code** -> **New Notebook**.
-3. Go to **File** -> **Upload Notebook** and select `notebooks/SurfaceGuard_Kaggle_Pipeline.ipynb`.
+3. Go to **File** -> **Upload Notebook** and select `notebooks/dl-23f3001124-notebook-t32026.ipynb`.
 4. Rename notebook to: `DL-23f3001124-notebook-t32026`.
 5. Set **Accelerator** to `GPU T4 x2` or `GPU P100`.
 6. Set **Internet** to `ON` (in the right panel settings).
