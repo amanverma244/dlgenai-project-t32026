@@ -1,0 +1,44 @@
+# Python & Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+
+# Model Weights & Checkpoints (Too large for GitHub, keep in Kaggle / Kaggle Hub)
+*.pt
+*.pth
+*.bin
+*.onnx
+*.h5
+checkpoints/
+baseline/
+scratch/
+v3/
+
+# Virtual Environments
+env/
+venv/
+ENV/
+.env
+
+# Data & Large Archives
+*.zip
+*.tar.gz
+*.csv
+!model_comparison.csv
+data/
+surfaceguard_data/
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# W&B
+wandb/
