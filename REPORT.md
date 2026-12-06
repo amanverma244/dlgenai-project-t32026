@@ -4,8 +4,8 @@
 **Track:** Diploma Level, BS in Data Science & Applications  
 **Project Title:** SurfaceGuard: A Multi-Scale Ensemble Pipeline for High-Precision Industrial Defect Segmentation  
 **Author:** Aman Verma (Roll No: 21f1001234)  
-**Notebook Reference:** `DL-21f1001234-notebook-t32026`  
-**W&B Project:** `21f1001234-t32026`  
+**Notebook Reference:** `DL-23f3001124-notebook-t32026`  
+**W&B Project:** `23f3001124-t32026`  
 **Verified Kaggle Leaderboard Score:** **0.65997** (Exceeds 0.65 Cutoff)  
 
 ---
